@@ -1,4 +1,5 @@
 name: Run Synthetic tests using the test public IDs
+on: [push]
 jobs:
   e2e_testing:
     runs-on: ubuntu-latest
