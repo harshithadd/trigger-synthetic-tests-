@@ -1,0 +1,14 @@
+name: Run Synthetic tests using the test public IDs
+jobs:
+  e2e_testing:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Run Datadog Synthetic tests
+        uses: DataDog/synthetics-ci-github-action@v3.8.2
+        with:
+          api-key: ${{secrets.DD_API_KEY}}
+          app-key: ${{secrets.DD_APP_KEY}}
+          public-ids: |
+            mfc-djn-b68
